@@ -61,15 +61,25 @@
 
 
     <script>
+        // 1. CONFIGURAZIONE DELLA RICHIESTA HTTP
+        // Viene creato un oggetto XMLHttpRequest per comunicare con il server in background
+        // e viene definito l'indirizzo del file XML da recuperare.
         var xmlhttp = new XMLHttpRequest();
         var url = "anagrafica.xml";
 
 
+        // 2. GESTIONE DELLA RISPOSTA E DEGLI ERRORI
+        // Questa funzione controlla l'avanzamento della richiesta ogni volta che lo stato cambia.
         xmlhttp.onreadystatechange = function () {
+            // readyState == 4 indica che l'operazione di caricamento è completata.
             if (this.readyState == 4) {
+                // status == 200 indica che il file è stato trovato e scaricato senza errori.
+                // 'this' fa riferimento all'oggetto xmlhttp che sta eseguendo la funzione:
+                // lo passiamo a myFunction per elaborare i dati scaricati al suo interno.
                 if (this.status == 200) {
                     myFunction(this);
                 } else {
+                    // Se il file non esiste (es. errore 404) o c'è un problema di rete, mostra un avviso.
                     document.getElementById("messaggio").innerHTML =
                         "Errore nel caricamento dei dati. Riprova più tardi.";
                 }
@@ -77,21 +87,29 @@
         };
 
 
+        // 3. INVIO EFFETTIVO DELLA RICHIESTA
+        // Imposta una richiesta di lettura ("GET") verso l'URL in modalità asincrona (true),
+        // così la pagina non si blocca mentre carica, e la fa partire.
         xmlhttp.open("GET", url, true);
         xmlhttp.send();
 
 
+        // 4. ESTRAZIONE DEI DATI E CREAZIONE DELL'INTESTAZIONE
         function myFunction(file) {
+            // Estrae dal file XML ricevuto tutti i blocchi <utente>.
             var dati = file.responseXML.getElementsByTagName("utente");
             var intestazione = "";
             var righe = "";
 
 
+            // Controlla che ci sia almeno un utente nel file XML.
             if (dati.length > 0) {
+                // Prende i tag figli del primo utente (es. <nome>, <cognome>) per usarli come titoli delle colonne.
                 var keys = dati[0].children;
                 var numeroChiavi = keys.length;
 
 
+                // Costruisce la riga di intestazione della tabella (<th>) usando i nomi dei tag XML.
                 intestazione += "<tr>";
                 for (var j = 0; j < numeroChiavi; j++) {
                     intestazione += "<th>" + keys[j].tagName + "</th>";
@@ -99,11 +117,15 @@
                 intestazione += "</tr>";
 
 
+                // 5. POPOLAMENTO DELLE RIGHE E INSERIMENTO NEL DOM
+                // Primo ciclo: scorre tutti gli utenti trovati nel file XML.
                 for (var i = 0; i < dati.length; i++) {
                     var chiavi = dati[i].children;
                     righe += "<tr>";
 
 
+                    // Secondo ciclo: legge il testo interno (textContent) di ogni campo del singolo utente
+                    // e crea le relative celle della tabella (<td>).
                     for (var k = 0; k < chiavi.length; k++) {
                         var valore = chiavi[k].textContent;
 
@@ -116,15 +138,20 @@
                 }
 
 
+                // Inserisce l'intestazione e le righe create all'interno degli elementi HTML della pagina
+                // e aggiorna il messaggio con il numero totale di persone caricate.
                 document.getElementById("intestazione-tabella").innerHTML = intestazione;
                 document.getElementById("corpo-tabella").innerHTML = righe;
                 document.getElementById("messaggio").innerHTML =
                     "Dati caricati: " + dati.length + " persone.";
             } else {
+                // Messaggio mostrato se il file XML è valido ma non contiene alcun tag <utente>.
                 document.getElementById("messaggio").innerHTML = "Il file XML non contiene dati.";
             }
         }
     </script>
+</body>
+</html>
 </body>
 </html>
 
