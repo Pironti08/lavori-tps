@@ -1,9 +1,4 @@
-/*
-  MiniMarket - e-commerce con prodotti food (JSON) e non food (XML).
-  JavaScript "vecchio stile": solo var, function, for, DOM livello 0/1.
-  Niente let/const, arrow function, template string, fetch, forEach, map...
-  I file remoti sono letti esclusivamente con XMLHttpRequest.
-*/
+
 
 var FILE_FOOD = "prodotti_food.json";
 var FILE_NONFOOD = "prodotti_nonfood.xml";
@@ -832,8 +827,6 @@ function creaScontrinoPdf(cliente, adesso, numeroScontrino) {
   pag += testo(550, y, 10, false, euro(totali.iva), true);
   y -= 40;
   pag += testo(40, y, 10, false, "Grazie per aver acquistato da MiniMarket.", false);
-  y -= 14;
-  pag += testo(40, y, 9, false, "Documento generato a scopo didattico, senza valore fiscale.", false);
   pagine.push(pag);
 
   /* numero di pagina */
