@@ -1,0 +1,234 @@
+{
+  "prodotti": [
+    {
+      "id": "F01",
+      "nome": "Pomodori ciliegino",
+      "categoria": "Verdura",
+      "prezzo": 3.90,
+      "unita": "kg",
+      "passo": 0.5,
+      "iva": 4,
+      "icona": "🍅",
+      "descrizione": "Pomodorini dolci, ottimi per insalate e sughi veloci.",
+      "caratteristiche": {
+        "Origine": "Italia (Sicilia)",
+        "Conservazione": "Fuori dal frigorifero, 5-7 giorni",
+        "Coltivazione": "Pieno campo"
+      }
+    },
+    {
+      "id": "F02",
+      "nome": "Zucchine verdi",
+      "categoria": "Verdura",
+      "prezzo": 2.40,
+      "unita": "kg",
+      "passo": 0.5,
+      "iva": 4,
+      "icona": "🥒",
+      "descrizione": "Zucchine tenere di piccola pezzatura.",
+      "caratteristiche": {
+        "Origine": "Italia (Lazio)",
+        "Conservazione": "In frigorifero, 5 giorni",
+        "Calibro": "Piccolo"
+      }
+    },
+    {
+      "id": "F03",
+      "nome": "Insalata gentile",
+      "categoria": "Verdura",
+      "prezzo": 1.20,
+      "unita": "pezzo",
+      "passo": 1,
+      "iva": 4,
+      "icona": "🥬",
+      "descrizione": "Cespo di insalata fresca, già lavata e pronta da condire.",
+      "caratteristiche": {
+        "Origine": "Italia (Lombardia)",
+        "Peso medio": "250 g",
+        "Conservazione": "In frigorifero, 4 giorni"
+      }
+    },
+    {
+      "id": "F04",
+      "nome": "Carote biologiche",
+      "categoria": "Verdura",
+      "prezzo": 1.80,
+      "unita": "kg",
+      "passo": 0.5,
+      "iva": 4,
+      "icona": "🥕",
+      "descrizione": "Carote croccanti da agricoltura biologica certificata.",
+      "caratteristiche": {
+        "Origine": "Italia (Veneto)",
+        "Certificazione": "Biologico",
+        "Conservazione": "In frigorifero, 2 settimane"
+      }
+    },
+    {
+      "id": "F05",
+      "nome": "Mele Golden",
+      "categoria": "Frutta",
+      "prezzo": 2.20,
+      "unita": "kg",
+      "passo": 0.5,
+      "iva": 4,
+      "icona": "🍎",
+      "descrizione": "Mele gialle succose, adatte anche alla cottura.",
+      "caratteristiche": {
+        "Origine": "Italia (Trentino)",
+        "Calibro": "70-75 mm",
+        "Conservazione": "In luogo fresco, 2 settimane"
+      }
+    },
+    {
+      "id": "F06",
+      "nome": "Arance di Sicilia",
+      "categoria": "Frutta",
+      "prezzo": 1.90,
+      "unita": "kg",
+      "passo": 0.5,
+      "iva": 4,
+      "icona": "🍊",
+      "descrizione": "Arance a polpa chiara, perfette per la spremuta.",
+      "caratteristiche": {
+        "Origine": "Italia (Sicilia)",
+        "Uso": "Da tavola e da spremuta",
+        "Conservazione": "In luogo fresco, 10 giorni"
+      }
+    },
+    {
+      "id": "F07",
+      "nome": "Quarto anteriore di manzo",
+      "categoria": "Carne",
+      "prezzo": 11.50,
+      "unita": "kg",
+      "passo": 0.5,
+      "iva": 10,
+      "icona": "🥩",
+      "descrizione": "Venduto a peso, ideale per brasati, bolliti e spezzatino.",
+      "caratteristiche": {
+        "Origine": "Italia (Piemonte)",
+        "Razza": "Piemontese",
+        "Tagli principali": "Spalla, petto, collo",
+        "Conservazione": "Da 0 a 4 °C, consumare entro 3 giorni"
+      }
+    },
+    {
+      "id": "F08",
+      "nome": "Quarto posteriore di manzo",
+      "categoria": "Carne",
+      "prezzo": 15.90,
+      "unita": "kg",
+      "passo": 0.5,
+      "iva": 10,
+      "icona": "🥩",
+      "descrizione": "Venduto a peso, per arrosti, bistecche e fettine.",
+      "caratteristiche": {
+        "Origine": "Italia (Piemonte)",
+        "Razza": "Piemontese",
+        "Tagli principali": "Lonza, filetto, noce, fesa",
+        "Conservazione": "Da 0 a 4 °C, consumare entro 3 giorni"
+      }
+    },
+    {
+      "id": "F09",
+      "nome": "Petto di pollo",
+      "categoria": "Carne",
+      "prezzo": 8.90,
+      "unita": "kg",
+      "passo": 0.5,
+      "iva": 10,
+      "icona": "🍗",
+      "descrizione": "Petto di pollo a fette, allevato a terra.",
+      "caratteristiche": {
+        "Origine": "Italia (Veneto)",
+        "Allevamento": "A terra",
+        "Conservazione": "Da 0 a 4 °C, consumare entro 3 giorni"
+      }
+    },
+    {
+      "id": "F10",
+      "nome": "Salsiccia di maiale",
+      "categoria": "Carne",
+      "prezzo": 9.50,
+      "unita": "kg",
+      "passo": 0.5,
+      "iva": 10,
+      "icona": "🌭",
+      "descrizione": "Salsiccia fresca di suino, da cuocere alla griglia o in padella.",
+      "caratteristiche": {
+        "Origine": "Italia (Emilia-Romagna)",
+        "Ingredienti": "Carne di suino, sale, pepe",
+        "Conservazione": "Da 0 a 4 °C, consumare entro 4 giorni"
+      }
+    },
+    {
+      "id": "F11",
+      "nome": "Parmigiano Reggiano 24 mesi",
+      "categoria": "Latticini",
+      "prezzo": 22.90,
+      "unita": "kg",
+      "passo": 0.25,
+      "iva": 4,
+      "icona": "🧀",
+      "descrizione": "Formaggio DOP stagionato 24 mesi, venduto a pezzi.",
+      "caratteristiche": {
+        "Origine": "Italia (Emilia-Romagna)",
+        "Stagionatura": "24 mesi",
+        "Allergeni": "Latte",
+        "Conservazione": "In frigorifero, 30 giorni"
+      }
+    },
+    {
+      "id": "F12",
+      "nome": "Mozzarella di bufala",
+      "categoria": "Latticini",
+      "prezzo": 2.40,
+      "unita": "pezzo",
+      "passo": 1,
+      "iva": 4,
+      "icona": "🧀",
+      "descrizione": "Mozzarella fresca di latte di bufala in busta da 125 g.",
+      "caratteristiche": {
+        "Origine": "Italia (Campania)",
+        "Peso": "125 g",
+        "Allergeni": "Latte",
+        "Conservazione": "In frigorifero, 5 giorni"
+      }
+    },
+    {
+      "id": "F13",
+      "nome": "Spaghetti di grano duro",
+      "categoria": "Dispensa",
+      "prezzo": 1.49,
+      "unita": "pezzo",
+      "passo": 1,
+      "iva": 4,
+      "icona": "🍝",
+      "descrizione": "Pasta di semola trafilata al bronzo, confezione da 500 g.",
+      "caratteristiche": {
+        "Origine": "Italia (Puglia)",
+        "Peso": "500 g",
+        "Cottura": "10 minuti",
+        "Allergeni": "Glutine"
+      }
+    },
+    {
+      "id": "F14",
+      "nome": "Olio extravergine d'oliva",
+      "categoria": "Dispensa",
+      "prezzo": 9.90,
+      "unita": "pezzo",
+      "passo": 1,
+      "iva": 4,
+      "icona": "🍶",
+      "descrizione": "Olio extravergine di prima spremitura a freddo, bottiglia da 1 litro.",
+      "caratteristiche": {
+        "Origine": "Italia (Toscana)",
+        "Formato": "1 litro",
+        "Acidità": "0,3%",
+        "Conservazione": "Al riparo dalla luce"
+      }
+    }
+  ]
+}

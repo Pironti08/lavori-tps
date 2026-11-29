@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo>
+
+  <prodotto id="N01">
+    <nome>Smartphone Nova X12</nome>
+    <categoria>Smartphone</categoria>
+    <prezzo>599.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>📱</icona>
+    <descrizione>Smartphone con display OLED, tripla fotocamera e batteria da due giorni.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Display">6,1 pollici OLED</caratteristica>
+      <caratteristica nome="Memoria">8 GB RAM / 256 GB</caratteristica>
+      <caratteristica nome="Fotocamera">50 MP + 12 MP + 8 MP</caratteristica>
+      <caratteristica nome="Batteria">4500 mAh</caratteristica>
+      <caratteristica nome="Garanzia">24 mesi</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N02">
+    <nome>Smartphone Pixelo 8</nome>
+    <categoria>Smartphone</categoria>
+    <prezzo>449.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>📱</icona>
+    <descrizione>Smartphone compatto di fascia media con ricarica rapida.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Display">6,4 pollici AMOLED</caratteristica>
+      <caratteristica nome="Memoria">6 GB RAM / 128 GB</caratteristica>
+      <caratteristica nome="Fotocamera">48 MP + 8 MP</caratteristica>
+      <caratteristica nome="Batteria">5000 mAh</caratteristica>
+      <caratteristica nome="Garanzia">24 mesi</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N03">
+    <nome>Laptop UltraBook 14</nome>
+    <categoria>Computer</categoria>
+    <prezzo>1099.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>💻</icona>
+    <descrizione>Notebook leggero da 1,2 kg per studio e lavoro in mobilità.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Schermo">14 pollici Full HD</caratteristica>
+      <caratteristica nome="Processore">8 core, 3,8 GHz</caratteristica>
+      <caratteristica nome="Memoria">16 GB RAM / SSD 512 GB</caratteristica>
+      <caratteristica nome="Autonomia">fino a 14 ore</caratteristica>
+      <caratteristica nome="Peso">1,2 kg</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N04">
+    <nome>Laptop Gaming Titan 16</nome>
+    <categoria>Computer</categoria>
+    <prezzo>1599.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>💻</icona>
+    <descrizione>Notebook ad alte prestazioni con scheda grafica dedicata.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Schermo">16 pollici, 165 Hz</caratteristica>
+      <caratteristica nome="Processore">12 core, 4,5 GHz</caratteristica>
+      <caratteristica nome="Scheda grafica">8 GB dedicata</caratteristica>
+      <caratteristica nome="Memoria">32 GB RAM / SSD 1 TB</caratteristica>
+      <caratteristica nome="Peso">2,3 kg</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N05">
+    <nome>Motocicletta Roadster 650</nome>
+    <categoria>Motocicli</categoria>
+    <prezzo>7490.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>🏍️</icona>
+    <descrizione>Naked bicilindrica con posizione di guida comoda e consumi contenuti.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Cilindrata">649 cc</caratteristica>
+      <caratteristica nome="Potenza">70 CV</caratteristica>
+      <caratteristica nome="Peso a secco">187 kg</caratteristica>
+      <caratteristica nome="Serbatoio">15 litri</caratteristica>
+      <caratteristica nome="Patente">A2 con limitatore</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N06">
+    <nome>Scooter Urban 125</nome>
+    <categoria>Motocicli</categoria>
+    <prezzo>3290.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>🛵</icona>
+    <descrizione>Scooter 125 cc per la città, con vano sottosella per il casco.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Cilindrata">125 cc</caratteristica>
+      <caratteristica nome="Potenza">11 CV</caratteristica>
+      <caratteristica nome="Consumo">2,3 litri ogni 100 km</caratteristica>
+      <caratteristica nome="Patente">A1 o B</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N07">
+    <nome>Citycar Piccola 1.2</nome>
+    <categoria>Autoveicoli</categoria>
+    <prezzo>14900.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>🚗</icona>
+    <descrizione>Utilitaria a benzina, cinque porte, adatta alla guida in città.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Alimentazione">Benzina</caratteristica>
+      <caratteristica nome="Motore">1200 cc, 75 CV</caratteristica>
+      <caratteristica nome="Consumo">5,2 litri ogni 100 km</caratteristica>
+      <caratteristica nome="Posti">5</caratteristica>
+      <caratteristica nome="Garanzia">36 mesi</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N08">
+    <nome>SUV Elettrico Volt</nome>
+    <categoria>Autoveicoli</categoria>
+    <prezzo>38900.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>🚙</icona>
+    <descrizione>SUV completamente elettrico con ricarica rapida e ampio bagagliaio.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Alimentazione">Elettrica</caratteristica>
+      <caratteristica nome="Batteria">75 kWh</caratteristica>
+      <caratteristica nome="Autonomia">480 km (ciclo WLTP)</caratteristica>
+      <caratteristica nome="Posti">5</caratteristica>
+      <caratteristica nome="Garanzia">96 mesi sulla batteria</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N09">
+    <nome>Smart TV 55 pollici 4K</nome>
+    <categoria>Elettronica</categoria>
+    <prezzo>549.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>📺</icona>
+    <descrizione>Televisore con risoluzione 4K, app di streaming e comandi vocali.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Diagonale">55 pollici</caratteristica>
+      <caratteristica nome="Risoluzione">3840 x 2160</caratteristica>
+      <caratteristica nome="Connessioni">3 HDMI, 2 USB, Wi-Fi</caratteristica>
+      <caratteristica nome="Classe energetica">F</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N10">
+    <nome>Cuffie wireless Echo</nome>
+    <categoria>Elettronica</categoria>
+    <prezzo>79.90</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>🎧</icona>
+    <descrizione>Cuffie Bluetooth con cancellazione del rumore e microfono integrato.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Connessione">Bluetooth 5.3</caratteristica>
+      <caratteristica nome="Autonomia">30 ore</caratteristica>
+      <caratteristica nome="Peso">250 g</caratteristica>
+      <caratteristica nome="Garanzia">24 mesi</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N11">
+    <nome>Bicicletta elettrica Trekking</nome>
+    <categoria>Biciclette</categoria>
+    <prezzo>1290.00</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>🚲</icona>
+    <descrizione>Bici a pedalata assistita per strade urbane e sterrate leggere.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Motore">250 W</caratteristica>
+      <caratteristica nome="Batteria">500 Wh</caratteristica>
+      <caratteristica nome="Autonomia">fino a 90 km</caratteristica>
+      <caratteristica nome="Cambio">9 rapporti</caratteristica>
+      <caratteristica nome="Peso">22 kg</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+  <prodotto id="N12">
+    <nome>Zaino da viaggio 30 litri</nome>
+    <categoria>Accessori</categoria>
+    <prezzo>59.90</prezzo>
+    <unita>pezzo</unita>
+    <passo>1</passo>
+    <iva>22</iva>
+    <icona>🎒</icona>
+    <descrizione>Zaino impermeabile con scomparto imbottito per portatile fino a 15 pollici.</descrizione>
+    <caratteristiche>
+      <caratteristica nome="Capacità">30 litri</caratteristica>
+      <caratteristica nome="Materiale">Poliestere impermeabile</caratteristica>
+      <caratteristica nome="Peso">850 g</caratteristica>
+    </caratteristiche>
+  </prodotto>
+
+</catalogo>

@@ -1,0 +1,138 @@
+/* MiniMarket - stile responsive (float, inline-block e media query) */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #1b1f23;
+  background: #eceff1;
+}
+
+.contenitore { max-width: 1200px; margin: 0 auto; padding: 0 10px; }
+.contenitore:after { content: ""; display: block; clear: both; }
+
+/* ---------- testata ---------- */
+#testata { background: #1f2d3d; color: #ffffff; padding: 12px 0; }
+#logo { float: left; width: 20%; font-size: 26px; font-weight: bold; line-height: 40px; }
+#logo span { color: #ffa41c; }
+#areaCarrello { float: right; width: 20%; text-align: right; }
+#ricerca { float: left; width: 58%; }
+#campoRicerca { width: 80%; height: 40px; padding: 0 10px; border: 0; font-size: 15px; }
+#bottoneCerca { width: 20%; height: 40px; border: 0; background: #ffa41c; color: #1b1f23; font-weight: bold; cursor: pointer; }
+#bottoneCarrello { height: 40px; padding: 0 16px; border: 2px solid #ffa41c; background: transparent; color: #ffffff; font-weight: bold; cursor: pointer; }
+
+/* ---------- barra schede e ordinamento ---------- */
+#barra { background: #2f4156; padding: 8px 0; }
+#schede { float: left; }
+#ordinamento { float: right; color: #ffffff; }
+#ordinamento select { height: 32px; margin-left: 6px; }
+.scheda { height: 32px; margin-right: 6px; padding: 0 14px; border: 0; background: #3f5670; color: #ffffff; cursor: pointer; }
+.scheda.attiva { background: #ffa41c; color: #1b1f23; font-weight: bold; }
+
+/* ---------- corpo ---------- */
+#corpo { padding-top: 16px; padding-bottom: 24px; }
+#categorie { float: left; width: 22%; background: #ffffff; border: 1px solid #cfd8dc; padding: 10px; }
+#categorie h3 { margin: 0 0 8px 0; font-size: 16px; }
+.voce { padding: 7px 8px; cursor: pointer; border-left: 4px solid transparent; }
+.voce:hover { background: #eceff1; }
+.voce.attiva { border-left-color: #ffa41c; font-weight: bold; background: #fff4e0; }
+
+#vetrina { float: right; width: 76%; }
+#stato { margin-bottom: 10px; color: #455a64; }
+#stato.errore { color: #b71c1c; font-weight: bold; }
+
+/* ---------- schede prodotto ---------- */
+.card { display: inline-block; vertical-align: top; width: 23%; margin: 1%; background: #ffffff; border: 1px solid #cfd8dc; }
+.card .foto { height: 130px; line-height: 130px; font-size: 64px; text-align: center; overflow: hidden; }
+.card.food .foto { background: #e6f2e6; }
+.card.nonfood .foto { background: #e1ecf7; }
+.card .foto img { max-width: 100%; max-height: 130px; vertical-align: middle; }
+.card .testo { padding: 10px; }
+.card .tipo { font-size: 12px; color: #546e7a; }
+.card h3 { margin: 4px 0; font-size: 16px; min-height: 40px; }
+.card .prezzo { font-size: 20px; font-weight: bold; color: #b12704; }
+.card .unita { font-size: 13px; font-weight: normal; color: #546e7a; }
+.card .descrizione { margin: 6px 0 10px 0; font-size: 13px; color: #455a64; min-height: 52px; }
+
+.bottone { height: 34px; padding: 0 12px; border: 1px solid #90a4ae; background: #ffffff; cursor: pointer; font-size: 14px; }
+.principale { height: 38px; padding: 0 14px; border: 1px solid #e08b00; background: #ffa41c; color: #1b1f23; font-weight: bold; cursor: pointer; font-size: 14px; }
+.card .bottone, .card .principale { width: 100%; margin-top: 6px; }
+
+/* ---------- pannelli (carrello e dettagli) ---------- */
+#velo { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000000; opacity: 0.5; filter: alpha(opacity=50); z-index: 10; }
+
+#pannelloCarrello { display: none; position: fixed; top: 0; right: 0; width: 430px; max-width: 100%; height: 100%; overflow: auto; background: #ffffff; padding: 14px; z-index: 20; }
+#pannelloDettagli { display: none; position: fixed; top: 5%; left: 50%; width: 600px; margin-left: -300px; max-height: 90%; overflow: auto; background: #ffffff; padding: 14px; z-index: 20; }
+
+.intestazionePannello { border-bottom: 1px solid #cfd8dc; margin-bottom: 10px; padding-bottom: 8px; }
+.intestazionePannello:after { content: ""; display: block; clear: both; }
+.intestazionePannello h2 { float: left; margin: 0; font-size: 20px; max-width: 75%; }
+.intestazionePannello input { float: right; height: 32px; cursor: pointer; }
+
+/* dettagli prodotto */
+#corpoDettagli .grande { font-size: 72px; text-align: center; padding: 14px; }
+#corpoDettagli .grande img { max-width: 100%; }
+#corpoDettagli table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+#corpoDettagli th, #corpoDettagli td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+#corpoDettagli th { width: 38%; color: #455a64; font-weight: normal; }
+#corpoDettagli .prezzo { font-size: 24px; font-weight: bold; color: #b12704; }
+
+/* righe del carrello */
+.rigaCarrello { border-bottom: 1px solid #e0e0e0; padding: 8px 0; }
+.rigaCarrello .nome { font-weight: bold; }
+.rigaCarrello .info { font-size: 13px; color: #546e7a; }
+.rigaCarrello .comandi { margin-top: 6px; }
+.rigaCarrello .comandi:after { content: ""; display: block; clear: both; }
+.rigaCarrello .quantita { float: left; }
+.rigaCarrello .quantita input { width: 32px; height: 30px; cursor: pointer; }
+.rigaCarrello .quantita span { display: inline-block; min-width: 70px; text-align: center; }
+.rigaCarrello .importo { float: right; font-weight: bold; line-height: 30px; }
+.rigaCarrello .togli { float: right; margin-left: 10px; height: 30px; cursor: pointer; }
+
+#totaliCarrello { padding: 10px 0; }
+#totaliCarrello .totale { font-size: 20px; font-weight: bold; }
+#totaliCarrello .iva { color: #546e7a; font-size: 13px; }
+.vuoto { padding: 20px 0; color: #546e7a; }
+
+/* modulo dati */
+#moduloDati { border-top: 2px solid #cfd8dc; padding-top: 10px; }
+#moduloDati h3 { margin: 0 0 8px 0; font-size: 17px; }
+.campo { margin-bottom: 8px; }
+.campo label { display: block; font-size: 13px; color: #455a64; margin-bottom: 2px; }
+.campo input { width: 100%; height: 34px; padding: 0 8px; border: 1px solid #90a4ae; font-size: 15px; }
+.campo.corto { float: left; width: 30%; }
+.campo.lungo { float: right; width: 66%; }
+#errori { clear: both; color: #b71c1c; font-size: 13px; margin: 6px 0; }
+#moduloDati .principale { width: 100%; clear: both; }
+#linkPdf { display: none; margin-top: 10px; padding: 10px; background: #e6f2e6; color: #1b5e20; font-weight: bold; text-decoration: none; text-align: center; }
+
+#piede { background: #1f2d3d; color: #cfd8dc; padding: 14px 0; font-size: 13px; }
+
+/* ---------- tablet ---------- */
+@media screen and (max-width: 1000px) {
+  .card { width: 31.33%; }
+  #categorie { width: 26%; }
+  #vetrina { width: 72%; }
+}
+
+/* ---------- smartphone ---------- */
+@media screen and (max-width: 700px) {
+  #logo { width: 50%; }
+  #areaCarrello { width: 50%; }
+  #ricerca { width: 100%; margin-top: 10px; }
+  #schede, #ordinamento { float: none; margin-bottom: 6px; }
+  #categorie, #vetrina { float: none; width: 100%; }
+  #categorie { margin-bottom: 10px; }
+  .voce { display: inline-block; border: 1px solid #cfd8dc; margin: 0 4px 4px 0; }
+  .card { width: 48%; }
+  .card .descrizione { display: none; }
+  #pannelloDettagli { top: 2%; left: 3%; width: 94%; margin-left: 0; max-height: 96%; }
+}
+
+@media screen and (max-width: 420px) {
+  .card { width: 98%; }
+  .card .descrizione { display: block; min-height: 0; }
+  .scheda { margin-bottom: 4px; }
+}

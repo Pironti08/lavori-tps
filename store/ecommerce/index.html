@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="it">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMarket - Food e Non food</title>
+<link rel="stylesheet" type="text/css" href="stile.css">
+</head>
+<body>
+
+<div id="testata">
+  <div class="contenitore">
+    <div id="logo">Mini<span>Market</span></div>
+    <div id="areaCarrello">
+      <input type="button" id="bottoneCarrello" value="Carrello (0)">
+    </div>
+    <div id="ricerca">
+      <input type="text" id="campoRicerca" title="Cerca un prodotto">
+      <input type="button" id="bottoneCerca" value="Cerca">
+    </div>
+  </div>
+</div>
+
+<div id="barra">
+  <div class="contenitore">
+    <div id="schede">
+      <input type="button" id="schedaTutti" class="scheda attiva" value="Tutti i prodotti">
+      <input type="button" id="schedaFood" class="scheda" value="Alimentari">
+      <input type="button" id="schedaNonFood" class="scheda" value="Non alimentari">
+    </div>
+    <div id="ordinamento">
+      <label for="selezioneOrdine">Ordina per</label>
+      <select id="selezioneOrdine">
+        <option value="nome">Nome</option>
+        <option value="prezzoAsc">Prezzo crescente</option>
+        <option value="prezzoDesc">Prezzo decrescente</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="contenitore" id="corpo">
+  <div id="categorie"></div>
+  <div id="vetrina">
+    <div id="stato">Caricamento del catalogo in corso...</div>
+    <div id="prodotti"></div>
+  </div>
+</div>
+
+<div id="piede">
+  <div class="contenitore">MiniMarket - esercitazione scolastica. I dati arrivano da prodotti_food.json e prodotti_nonfood.xml tramite XMLHttpRequest.</div>
+</div>
+
+<div id="velo"></div>
+
+<div id="pannelloDettagli">
+  <div class="intestazionePannello">
+    <h2 id="titoloDettagli"></h2>
+    <input type="button" id="chiudiDettagli" value="Chiudi">
+  </div>
+  <div id="corpoDettagli"></div>
+</div>
+
+<div id="pannelloCarrello">
+  <div class="intestazionePannello">
+    <h2>Il tuo carrello</h2>
+    <input type="button" id="chiudiCarrello" value="Chiudi">
+  </div>
+  <div id="elencoCarrello"></div>
+  <div id="totaliCarrello"></div>
+
+  <div id="moduloDati">
+    <h3>I tuoi dati per lo scontrino</h3>
+    <div class="campo"><label for="cNome">Nome</label><input type="text" id="cNome"></div>
+    <div class="campo"><label for="cCognome">Cognome</label><input type="text" id="cCognome"></div>
+    <div class="campo"><label for="cEmail">Email</label><input type="text" id="cEmail"></div>
+    <div class="campo"><label for="cTelefono">Telefono</label><input type="text" id="cTelefono"></div>
+    <div class="campo"><label for="cIndirizzo">Indirizzo</label><input type="text" id="cIndirizzo"></div>
+    <div class="campo corto"><label for="cCap">CAP</label><input type="text" id="cCap" maxlength="5"></div>
+    <div class="campo lungo"><label for="cCitta">Città</label><input type="text" id="cCitta"></div>
+    <div id="errori"></div>
+    <input type="button" id="bottoneScontrino" class="principale" value="Genera lo scontrino in PDF">
+    <a id="linkPdf" href="#">Scarica lo scontrino (PDF)</a>
+  </div>
+</div>
+
+<script type="text/javascript" src="script.js"></script>
+</body>
+</html>
