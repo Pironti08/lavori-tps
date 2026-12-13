@@ -1,0 +1,16 @@
+{
+  "name": "biblioteca-api",
+  "version": "1.0.0",
+  "description": "API RESTful per la gestione del catalogo dei libri della biblioteca (Node.js + Express)",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "Christian Pironti",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
