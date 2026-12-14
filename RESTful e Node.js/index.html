@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca API - Christian Pironti</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --carta: #f5f6f8;
+    --pannello: #ffffff;
+    --inchiostro: #18202f;
+    --tenue: #566074;
+    --linea: #d6dbe4;
+    --dorso: #2d4a7a;
+    --su-dorso: #ffffff;
+    --ok: #1f7a54;
+    --err: #b3372c;
+    --avviso: #94650f;
+    --console-bg: #101827;
+    --console-fg: #e4e9f2;
+    --console-tenue: #94a1b8;
+    --console-ok: #5ad19a;
+    --console-err: #ff8f84;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --carta: #0e131c;
+      --pannello: #161d2a;
+      --inchiostro: #e8ecf3;
+      --tenue: #9aa5b8;
+      --linea: #2b3445;
+      --dorso: #8aaae6;
+      --su-dorso: #0e131c;
+      --ok: #4cc38a;
+      --err: #ff8a7e;
+      --avviso: #e0b050;
+      --console-bg: #080c13;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { font-size: 100%; }
+  body {
+    margin: 0;
+    background: var(--carta);
+    color: var(--inchiostro);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  :focus-visible { outline: 3px solid var(--dorso); outline-offset: 2px; }
+
+  .testata { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.25rem 1rem; }
+  h1, h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; margin: 0; }
+  h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.01em; }
+  h2 { font-size: 1.35rem; }
+  .testata p { max-width: 42rem; margin: 0.75rem 0 0; }
+  .nota { color: var(--tenue); font-size: 0.925rem; }
+
+  .app {
+    max-width: 72rem; margin: 0 auto; padding: 1rem 1.25rem 3rem;
+    display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+  @media (min-width: 62rem) {
+    .app { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); }
+    .console { position: sticky; top: 1rem; }
+  }
+  .colonna { display: grid; gap: 1.5rem; }
+
+  .pannello {
+    background: var(--pannello); border: 1px solid var(--linea);
+    border-radius: 6px; padding: 1.25rem;
+  }
+  .intestazione-pannello { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+  .tenue { color: var(--tenue); font-size: 0.9rem; }
+
+  label { display: block; font-weight: 600; font-size: 0.925rem; margin-bottom: 0.25rem; }
+  input[type="text"], input[type="search"] {
+    width: 100%; font: inherit; color: inherit; background: var(--carta);
+    border: 1px solid var(--linea); border-radius: 4px; padding: 0.55rem 0.7rem;
+  }
+
+  .elenco { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+  .libro {
+    border: 1px solid var(--linea); border-left: 6px solid var(--dorso);
+    border-radius: 3px 8px 8px 3px; padding: 0.75rem 0.9rem;
+    display: grid; gap: 0.5rem;
+  }
+  .libro.in-prestito { border-left-color: var(--linea); }
+  .libro-titolo { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+  .libro-dati { color: var(--tenue); font-size: 0.925rem; }
+  .libro-stato { font-weight: 600; font-size: 0.875rem; color: var(--ok); }
+  .in-prestito .libro-stato { color: var(--tenue); }
+  .azioni { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .vuoto { color: var(--tenue); padding: 0.5rem 0; }
+
+  .btn {
+    font: inherit; font-size: 0.9rem; cursor: pointer;
+    background: transparent; color: var(--inchiostro);
+    border: 1px solid var(--linea); border-radius: 4px; padding: 0.4rem 0.8rem;
+  }
+  .btn:hover { border-color: var(--dorso); }
+  .btn-primario { background: var(--dorso); color: var(--su-dorso); border-color: var(--dorso); font-weight: 600; }
+  .btn-elimina { color: var(--err); }
+  .btn-elimina:hover { border-color: var(--err); }
+
+  .modulo { display: grid; gap: 0.9rem; margin-top: 0.9rem; }
+  .coppia { display: grid; gap: 0.9rem; grid-template-columns: minmax(0, 1fr) 8rem; }
+  .spunta { display: flex; align-items: center; gap: 0.5rem; }
+  .spunta label { margin: 0; font-weight: 400; }
+  .errori { color: var(--err); font-size: 0.925rem; }
+  .errori ul { margin: 0.25rem 0 0; padding-left: 1.2rem; }
+
+  .console {
+    background: var(--console-bg); color: var(--console-fg);
+    border-radius: 10px; padding: 1.25rem;
+  }
+  .console h2 { font-size: 1.15rem; }
+  .console-corpo { margin-top: 0.9rem; min-height: 9rem; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+  .console-vuoto { color: var(--console-tenue); font-family: system-ui, sans-serif; font-size: 0.925rem; margin: 0; }
+  .riga { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+  .metodo { font-weight: 700; padding: 0.1rem 0.5rem; border-radius: 3px; color: #0b1220; }
+  .m-GET { background: #8fb3f5; }
+  .m-POST { background: #5ad19a; }
+  .m-PUT, .m-PATCH { background: #f0c35a; }
+  .m-DELETE { background: #ff8f84; }
+  .percorso { word-break: break-all; }
+  .stato { font-weight: 700; }
+  .s-ok { color: var(--console-ok); }
+  .s-errore { color: var(--console-err); }
+  .etichetta { color: var(--console-tenue); margin: 0.6rem 0 0.2rem; }
+  .blocco {
+    margin: 0 0 0.75rem; padding: 0.7rem 0.8rem; overflow-x: auto;
+    background: rgba(255, 255, 255, 0.06); border-radius: 4px; white-space: pre-wrap; word-break: break-word;
+  }
+  .console-tenue { color: var(--console-tenue); }
+
+  .prove { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+  .prove h3 { margin: 0 0 0.5rem; font-size: 0.95rem; font-weight: 600; }
+  .prove-elenco { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .console .btn { color: var(--console-fg); border-color: rgba(255, 255, 255, 0.25); }
+  .console .btn:hover { border-color: var(--console-fg); }
+  .reset { margin-top: 1rem; }
+
+  .piede { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: var(--tenue); font-size: 0.875rem; }
+  .piede a { color: var(--dorso); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="testata">
+  <h1>Biblioteca</h1>
+  <p>Il catalogo dei libri dell'istituto, gestito da un'API RESTful. Aggiungi, modifica ed elimina libri e guarda a destra la richiesta HTTP e la risposta di ogni operazione.</p>
+  <p class="nota">Questa è una dimostrazione: le richieste sono gestite dentro la pagina, con le stesse regole del server Node.js/Express dell'esercitazione. I dati si azzerano quando ricarichi la pagina.</p>
+</header>
+
+<main class="app">
+  <div class="colonna">
+    <section class="pannello" aria-labelledby="t-catalogo">
+      <div class="intestazione-pannello">
+        <h2 id="t-catalogo">Catalogo</h2>
+        <span id="conteggio" class="tenue"></span>
+      </div>
+      <label for="filtro">Cerca per autore</label>
+      <input id="filtro" type="search" placeholder="Per esempio: eco" autocomplete="off">
+      <ul id="elenco" class="elenco"></ul>
+    </section>
+
+    <section class="pannello" aria-labelledby="titolo-modulo">
+      <h2 id="titolo-modulo">Nuovo libro</h2>
+      <form id="modulo" class="modulo" novalidate>
+        <div>
+          <label for="f-titolo">Titolo</label>
+          <input id="f-titolo" type="text" autocomplete="off">
+        </div>
+        <div class="coppia">
+          <div>
+            <label for="f-autore">Autore</label>
+            <input id="f-autore" type="text" autocomplete="off">
+          </div>
+          <div>
+            <label for="f-anno">Anno</label>
+            <input id="f-anno" type="text" inputmode="numeric" autocomplete="off">
+          </div>
+        </div>
+        <div class="spunta">
+          <input id="f-disponibile" type="checkbox" checked>
+          <label for="f-disponibile">Disponibile al prestito</label>
+        </div>
+        <div id="errori" class="errori" role="alert"></div>
+        <div class="azioni">
+          <button id="btn-salva" class="btn btn-primario" type="submit">Aggiungi libro</button>
+          <button id="btn-annulla" class="btn" type="button" hidden>Annulla</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <aside class="console" aria-labelledby="t-console">
+    <h2 id="t-console">Richiesta e risposta</h2>
+    <div id="console-corpo" class="console-corpo" aria-live="polite"></div>
+
+    <div class="prove">
+      <h3>Prova un errore</h3>
+      <div class="prove-elenco">
+        <button class="btn" type="button" data-prova="inesistente">Libro che non esiste</button>
+        <button class="btn" type="button" data-prova="titolo-vuoto">Titolo vuoto</button>
+        <button class="btn" type="button" data-prova="anno-testo">Anno non numerico</button>
+        <button class="btn" type="button" data-prova="anno-futuro">Anno nel futuro</button>
+      </div>
+    </div>
+    <button id="btn-reset" class="btn reset" type="button">Ripristina i 2 libri iniziali</button>
+  </aside>
+</main>
+
+<footer class="piede">
+  Esercitazione TPS sulle API RESTful - Christian Pironti. Il server completo (Node.js ed Express, con README e test) è nel codice di questa repository. <a id="link-repo" href="#" hidden>Apri il codice su GitHub</a>
+</footer>
+
+<script>
+'use strict';
+
+// <CORE>
+// Simulazione dell'API: stesse regole di validazione e stessi codici di stato di server.js
+const ANNO_CORRENTE = new Date().getFullYear();
+const STATI = { 200: 'OK', 201: 'Created', 204: 'No Content', 400: 'Bad Request', 404: 'Not Found' };
+let libri = [];
+let nextId = 3;
+
+function ripristina() {
+  libri = [
+    { id: 1, titolo: 'Il nome della rosa', autore: 'Umberto Eco', anno: 1980, disponibile: true },
+    { id: 2, titolo: 'Se questo è un uomo', autore: 'Primo Levi', anno: 1947, disponibile: false }
+  ];
+  nextId = 3;
+}
+
+function copia(x) { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); }
+
+function validaLibro(body, parziale = false) {
+  const errori = [];
+  const dati = {};
+
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+    return { errori: ['Il body deve essere un oggetto JSON'], dati };
+  }
+
+  if (!parziale || 'titolo' in body) {
+    if (typeof body.titolo !== 'string' || body.titolo.trim() === '') {
+      errori.push('"titolo" deve essere una stringa non vuota');
+    } else {
+      dati.titolo = body.titolo.trim();
+    }
+  }
+  if (!parziale || 'autore' in body) {
+    if (typeof body.autore !== 'string' || body.autore.trim() === '') {
+      errori.push('"autore" deve essere una stringa non vuota');
+    } else {
+      dati.autore = body.autore.trim();
+    }
+  }
+  if (!parziale || 'anno' in body) {
+    if (!Number.isInteger(body.anno) || body.anno < 1000 || body.anno > ANNO_CORRENTE) {
+      errori.push(`"anno" deve essere un numero intero compreso tra 1000 e ${ANNO_CORRENTE}`);
+    } else {
+      dati.anno = body.anno;
+    }
+  }
+  if ('disponibile' in body) {
+    if (typeof body.disponibile !== 'boolean') {
+      errori.push('"disponibile" deve essere un booleano (true o false)');
+    } else {
+      dati.disponibile = body.disponibile;
+    }
+  }
+  if (parziale && errori.length === 0 && Object.keys(dati).length === 0) {
+    errori.push('Nessun campo da aggiornare: indicare almeno uno tra titolo, autore, anno, disponibile');
+  }
+  return { errori, dati };
+}
+
+function trovaIndice(idParam) {
+  const id = Number(idParam);
+  if (!Number.isInteger(id)) return -1;
+  return libri.findIndex((libro) => libro.id === id);
+}
+
+// Restituisce { status, json, location } come farebbe il server
+function api(method, url, body) {
+  const [percorso, query = ''] = url.split('?');
+  const nonValido = (errori) => ({ status: 400, json: { errore: 'Dati non validi', dettagli: errori } });
+  const nonTrovato = () => ({ status: 404, json: { errore: 'Libro non trovato' } });
+
+  if (percorso === '/libri') {
+    if (method === 'GET') {
+      const autore = new URLSearchParams(query).get('autore');
+      if (autore !== null && autore.trim() !== '') {
+        const cercato = autore.trim().toLowerCase();
+        return { status: 200, json: copia(libri.filter((l) => l.autore.toLowerCase().includes(cercato))) };
+      }
+      return { status: 200, json: copia(libri) };
+    }
+    if (method === 'POST') {
+      const { errori, dati } = validaLibro(body);
+      if (errori.length > 0) return nonValido(errori);
+      const nuovo = {
+        id: nextId++, titolo: dati.titolo, autore: dati.autore,
+        anno: dati.anno, disponibile: dati.disponibile ?? true
+      };
+      libri.push(nuovo);
+      return { status: 201, json: copia(nuovo), location: `/libri/${nuovo.id}` };
+    }
+  }
+
+  const m = percorso.match(/^\/libri\/([^/]+)$/);
+  if (m && ['GET', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+    const i = trovaIndice(m[1]);
+    if (i === -1) return nonTrovato();
+
+    if (method === 'GET') return { status: 200, json: copia(libri[i]) };
+
+    if (method === 'DELETE') {
+      libri.splice(i, 1);
+      return { status: 204, json: undefined };
+    }
+
+    const { errori, dati } = validaLibro(body, method === 'PATCH');
+    if (errori.length > 0) return nonValido(errori);
+
+    if (method === 'PUT') {
+      libri[i] = {
+        id: libri[i].id, titolo: dati.titolo, autore: dati.autore,
+        anno: dati.anno, disponibile: dati.disponibile ?? true
+      };
+    } else {
+      libri[i] = { ...libri[i], ...dati };
+    }
+    return { status: 200, json: copia(libri[i]) };
+  }
+
+  return { status: 404, json: { errore: 'Risorsa non trovata' } };
+}
+
+ripristina();
+// </CORE>
+
+// ---------------------------------------------------------------
+// Interfaccia
+// ---------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+let inModifica = null;   // id del libro che si sta modificando (null = nuovo libro)
+let filtro = '';
+
+function nodo(tag, classe, contenuto) {
+  const n = document.createElement(tag);
+  if (classe) n.className = classe;
+  if (contenuto !== undefined) n.textContent = contenuto;
+  return n;
+}
+
+function richiesta(method, url, body) {
+  const r = api(method, url, body);
+  mostraConsole(method, url, body, r);
+  return r;
+}
+
+function mostraConsole(method, url, body, r) {
+  const c = $('console-corpo');
+  c.replaceChildren();
+
+  const riga1 = nodo('div', 'riga');
+  riga1.append(nodo('span', 'metodo m-' + method, method), nodo('code', 'percorso', url));
+  c.append(riga1);
+
+  if (body !== undefined) {
+    c.append(nodo('p', 'etichetta', 'Body inviato'), nodo('pre', 'blocco', JSON.stringify(body, null, 2)));
+  }
+
+  const riga2 = nodo('div', 'riga');
+  riga2.append(nodo('span', 'stato ' + (r.status < 300 ? 's-ok' : 's-errore'), `${r.status} ${STATI[r.status]}`));
+  if (r.location) riga2.append(nodo('span', 'console-tenue', 'Location: ' + r.location));
+  c.append(riga2);
+
+  c.append(nodo('pre', 'blocco', r.json === undefined ? '(nessun body)' : JSON.stringify(r.json, null, 2)));
+}
+
+function consoleVuota() {
+  const c = $('console-corpo');
+  c.replaceChildren(nodo('p', 'console-vuoto',
+    'Qui compare ogni richiesta che la pagina invia all\'API, con la risposta ricevuta e il suo codice di stato.'));
+}
+
+function aggiornaLista(registra) {
+  const url = filtro ? `/libri?autore=${encodeURIComponent(filtro)}` : '/libri';
+  const r = registra ? richiesta('GET', url) : api('GET', url);
+  const ul = $('elenco');
+  ul.replaceChildren();
+  $('conteggio').textContent = r.json.length === 1 ? '1 libro' : `${r.json.length} libri`;
+
+  if (r.json.length === 0) {
+    const li = nodo('li', 'vuoto', filtro
+      ? `Nessun libro di un autore che contiene "${filtro}".`
+      : 'Il catalogo è vuoto. Aggiungi il primo libro con il modulo.');
+    ul.append(li);
+    return;
+  }
+
+  for (const l of r.json) {
+    const li = nodo('li', 'libro' + (l.disponibile ? '' : ' in-prestito'));
+    li.append(
+      nodo('div', 'libro-titolo', l.titolo),
+      nodo('div', 'libro-dati', `${l.autore}, ${l.anno}`),
+      nodo('div', 'libro-stato', l.disponibile ? 'Disponibile' : 'In prestito')
+    );
+
+    const azioni = nodo('div', 'azioni');
+
+    const bStato = nodo('button', 'btn', l.disponibile ? 'Segna in prestito' : 'Segna disponibile');
+    bStato.type = 'button';
+    bStato.addEventListener('click', () => {
+      richiesta('PATCH', `/libri/${l.id}`, { disponibile: !l.disponibile });
+      aggiornaLista(false);
+    });
+
+    const bModifica = nodo('button', 'btn', 'Modifica');
+    bModifica.type = 'button';
+    bModifica.addEventListener('click', () => iniziaModifica(l));
+
+    const bElimina = nodo('button', 'btn btn-elimina', 'Elimina');
+    bElimina.type = 'button';
+    bElimina.addEventListener('click', () => {
+      richiesta('DELETE', `/libri/${l.id}`);
+      if (inModifica === l.id) esciDaModifica();
+      aggiornaLista(false);
+    });
+
+    azioni.append(bStato, bModifica, bElimina);
+    li.append(azioni);
+    ul.append(li);
+  }
+}
+
+function mostraErrori(messaggi) {
+  const box = $('errori');
+  box.replaceChildren();
+  if (!messaggi || messaggi.length === 0) return;
+  const ul = document.createElement('ul');
+  for (const m of messaggi) ul.append(nodo('li', '', m));
+  box.append(ul);
+}
+
+function leggiModulo() {
+  const annoTesto = $('f-anno').value.trim();
+  // Se è un numero lo invio come numero, altrimenti come testo: sarà l'API a rifiutarlo
+  const anno = annoTesto !== '' && !isNaN(Number(annoTesto)) ? Number(annoTesto) : annoTesto;
+  return {
+    titolo: $('f-titolo').value,
+    autore: $('f-autore').value,
+    anno,
+    disponibile: $('f-disponibile').checked
+  };
+}
+
+function iniziaModifica(l) {
+  inModifica = l.id;
+  $('titolo-modulo').textContent = `Modifica il libro n. ${l.id}`;
+  $('f-titolo').value = l.titolo;
+  $('f-autore').value = l.autore;
+  $('f-anno').value = String(l.anno);
+  $('f-disponibile').checked = l.disponibile;
+  $('btn-salva').textContent = 'Salva modifiche';
+  $('btn-annulla').hidden = false;
+  mostraErrori([]);
+  $('f-titolo').focus();
+}
+
+function esciDaModifica() {
+  inModifica = null;
+  $('titolo-modulo').textContent = 'Nuovo libro';
+  $('modulo').reset();
+  $('f-disponibile').checked = true;
+  $('btn-salva').textContent = 'Aggiungi libro';
+  $('btn-annulla').hidden = true;
+}
+
+$('modulo').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const dati = leggiModulo();
+  const r = inModifica === null
+    ? richiesta('POST', '/libri', dati)
+    : richiesta('PUT', `/libri/${inModifica}`, dati);
+
+  if (r.status === 400) {
+    mostraErrori(r.json.dettagli);
+  } else if (r.status === 404) {
+    mostraErrori([r.json.errore]);
+    esciDaModifica();
+  } else {
+    mostraErrori([]);
+    esciDaModifica();
+  }
+  aggiornaLista(false);
+});
+
+$('btn-annulla').addEventListener('click', () => { esciDaModifica(); mostraErrori([]); });
+
+$('filtro').addEventListener('input', (e) => {
+  filtro = e.target.value.trim();
+  aggiornaLista(true);
+});
+
+$('btn-reset').addEventListener('click', () => {
+  ripristina();
+  filtro = '';
+  $('filtro').value = '';
+  esciDaModifica();
+  mostraErrori([]);
+  consoleVuota();
+  aggiornaLista(false);
+});
+
+document.querySelector('.prove-elenco').addEventListener('click', (e) => {
+  const tasto = e.target.closest('button[data-prova]');
+  if (!tasto) return;
+  const idEsistente = libri.length ? libri[0].id : 1;
+  const prove = {
+    'inesistente': () => richiesta('GET', '/libri/999'),
+    'titolo-vuoto': () => richiesta('POST', '/libri', { titolo: '' }),
+    'anno-testo': () => richiesta('PUT', `/libri/${idEsistente}`,
+      { titolo: 'Titolo di prova', autore: 'Autore di prova', anno: 'abc', disponibile: true }),
+    'anno-futuro': () => richiesta('POST', '/libri',
+      { titolo: 'Libro dal futuro', autore: 'Nessuno', anno: ANNO_CORRENTE + 100 })
+  };
+  prove[tasto.dataset.prova]();
+  aggiornaLista(false);
+});
+
+consoleVuota();
+aggiornaLista(false);
+
+// Su GitHub Pages l'indirizzo è https://<utente>.github.io/<repo>/ : ne ricavo il link alla repository
+(function () {
+  const m = location.hostname.match(/^(.+)\.github\.io$/);
+  const repo = location.pathname.split('/')[1];
+  if (m && repo) {
+    const a = $('link-repo');
+    a.href = `https://github.com/${m[1]}/${repo}`;
+    a.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
